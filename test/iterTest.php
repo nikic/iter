@@ -389,6 +389,17 @@ class IterTest extends TestCase {
         );
     }
 
+    public function testToIterWithNestedAggregate() {
+        $aggregate = $this->createMock(\IteratorAggregate::class);
+        $aggregate->expects($this->once())
+            ->method('getIterator')
+            ->willReturn(new \ArrayObject(['key' => 'value']));
+
+        $iter = toIter($aggregate);
+        $this->assertSame(['key' => 'value'], toArrayWithKeys($iter));
+        $this->assertSame(['key' => 'value'], toArrayWithKeys($iter));
+    }
+
     public function testCount() {
         $this->assertCount(5, [1, 2, 3, 4, 5]);
         $this->assertCount(5, toIter([1, 2, 3, 4, 5]));
