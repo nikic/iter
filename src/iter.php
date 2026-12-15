@@ -1172,7 +1172,8 @@ function toIter(iterable $iterable): \Iterator {
         return $iterable;
     }
     if ($iterable instanceof \IteratorAggregate) {
-        return $iterable->getIterator();
+        $iterator = $iterable->getIterator();
+        return $iterator instanceof \Iterator ? $iterator : new \IteratorIterator($iterator);
     }
 
     // Traversable, but not Iterator or IteratorAggregate
