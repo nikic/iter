@@ -778,6 +778,32 @@ function search(callable $predicate, iterable $iterable) {
 }
 
 /**
+ * Returns the key of the first value that satisfies the predicate, or null if none does.
+ *
+ * Examples:
+ *
+ *      iter\searchKey(iter\func\operator('===', 'baz'), ['foo', 'bar', 'baz'])
+ *      => 2
+ *
+ * @template TKey
+ * @template TValue
+ *
+ * @param callable(TValue):bool $predicate Predicate function
+ * @param iterable<TKey, TValue> $iterable The iterable to search
+ *
+ * @return TKey|null
+ */
+function searchKey(callable $predicate, iterable $iterable) {
+    foreach ($iterable as $key => $value) {
+        if ($predicate($value)) {
+            return $key;
+        }
+    }
+
+    return null;
+}
+
+/**
  * Takes items from an iterable until the predicate fails for the first time.
  *
  * This means that all elements before (and excluding) the first element on
