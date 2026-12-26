@@ -287,6 +287,20 @@ class IterTest extends TestCase {
         $this->assertSame(null, search(func\operator('===', 'qux'), $iter));
     }
 
+    public function testSearchKey() {
+        $predicate = func\operator('===', 'baz');
+        $this->assertSame(0, searchKey($predicate, ['baz', 'baz']));
+        $this->assertSame(null, searchKey($predicate, ['foo', 'bar']));
+        $this->assertSame(null, searchKey($predicate, []));
+
+        $iter = (function () {
+            yield 'first' => 'foo';
+            yield 'second' => 'baz';
+            throw new \Exception('Read past the first match');
+        })();
+        $this->assertSame('second', searchKey($predicate, $iter));
+    }
+
     public function testTakeOrDropWhile() {
         $this->assertSame(
             [3, 1, 4],
